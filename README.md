@@ -1,22 +1,31 @@
-Usando la librería bnlearn (https://pypi.org/project/bnlearn/), y un
-dataset con al menos 10.000 filas. (Crowdedness at the Campus Gym)
+# Redes bayesianas y cadenas de Markov
 
-Los profesores del curso tienen una carga de trabajo abrumadora, a lo que se suma
-la gran cantidad de juegos pendientes en sus librerías. Suponga que uno de ellos
-posee 30 juegos, denominados J1, J2,...,J30, y que va rotando el avance de un juego
-día a día para no hacer monótono este proceso. Cada transición entre el juego Ji y el
-juego Jk, ocurre con una cierta probabilidad 0<P(Jk|Ji)<0.1. En base a lo anterior, se
-pide:
+Trabajo del curso de Inteligencia Artificial (UDP) con dos partes.
 
-Generar un modelo automatizado que simule este escenario,
-asignando las probabilidades de transición de acuerdo con las reglas
-descritas.
+## 1. Redes bayesianas con bnlearn
 
-Realizar un random-walk mostrando cómo van cambiando las
-probabilidades de jugar los distintos juegos. El random-walk debe ser
-ejecutado hasta llegar a una convergencia definida por usted, a través de un
-parámetro de usuario epsilon. Analizar los resultados obtenidos.
+Con el dataset [Crowdedness at the Campus Gym](https://www.kaggle.com/datasets/nsrose7224/crowdedness-at-the-campus-gym) (más de 10.000 filas) se aprende la estructura de una red bayesiana con las variables día de la semana, fin de semana, feriado, inicio de semestre y semestre en curso.
 
-Calcular la distribución estacionaria de la cadena de Markov
-mediante un método analítico. Comparar y analizar estos resultados en
-relación con lo obtenido en el punto anterior.
+Se comparan tres métodos de aprendizaje de estructura:
+
+- Hill Climbing
+- Tree Augmented Naive Bayes (TAN), con `is_weekend` como nodo clase
+- Chow-Liu
+
+Para cada uno se aprenden las tablas de probabilidad condicional (CPD) y se grafica el DAG resultante.
+
+## 2. Cadena de Markov: ¿a qué juego le toca hoy?
+
+El enunciado plantea un profesor con 30 juegos pendientes que va rotando cuál juega cada día. El código:
+
+- Genera una matriz de transición de 30x30 con probabilidades aleatorias normalizadas.
+- Hace un random walk hasta que la distribución converge, usando un `epsilon` que define el usuario.
+- Calcula la distribución estacionaria de forma analítica con vectores propios y la compara con la que se obtuvo por simulación.
+
+## Tecnologías
+
+Python, bnlearn, pandas, NumPy.
+
+## Archivos
+
+El código está en el archivo `dataset: Crowdedness at the Campus Gym`. Es un script de Python aunque no tenga extensión.
